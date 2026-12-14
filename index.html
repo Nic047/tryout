@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tryout waitlist</title>
+<meta name="claude:search" content="A landing page for Tryout, a platform where founders get feedback from testers who match their real target audience, and testers earn credits and reputation. Visitors join a waitlist as a founder or a tester. Bold modern design with a live product mock of a test round and feedback cards.">
+<meta name="description" content="Real feedback from your real target users. Pick who tests your product. Testers earn credits and build a reputation.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f0f12);--ink:light-dark(#0e0e10,#f2f2f0);--soft:light-dark(#55565c,#a7a8ae);
+--hot:#ff4f1f;--cob:light-dark(#2546ff,#6f86ff);--tint:light-dark(#f2f3f7,#18181d);--line:light-dark(#0e0e1014,#f2f2f014);
+--card:light-dark(#ffffff,#1b1b21)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Space Grotesk",Inter,sans-serif;font-weight:700;line-height:1.05;margin:0;letter-spacing:-.02em}
+h1{font-size:clamp(40px,6.4vw,76px)}
+h2{font-size:clamp(30px,4vw,48px)}
+h3{font-size:20px;line-height:1.2}
+p{margin:0}
+a{color:inherit}
+.band{padding-block:clamp(48px,7vw,104px);padding-inline:max(5vw,16px)}
+.in{max-width:1240px;margin:0 auto}
+nav{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(5vw,16px);background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{display:flex;align-items:center;gap:10px;font:700 21px "Space Grotesk",sans-serif;text-decoration:none}
+.mark{width:28px;height:28px;border-radius:8px;background:var(--hot);display:grid;place-items:center}
+.links{display:flex;gap:22px;align-items:center}
+.links a.t{text-decoration:none;color:var(--soft);font-weight:500}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:48px;padding:12px 22px;border-radius:999px;border:0;background:var(--ink);color:var(--bg);font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn.hot{background:var(--hot);color:#fff}
+.btn.line{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.sm{min-height:40px;padding:8px 16px;font-size:15px}
+:focus-visible{outline:3px solid var(--cob);outline-offset:3px}
+/* hero */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:center}
+.pill{display:inline-flex;gap:8px;align-items:center;padding:6px 14px;border-radius:999px;background:var(--tint);font-size:14px;font-weight:500;margin-bottom:22px}
+.pill i{width:8px;height:8px;border-radius:50%;background:var(--hot)}
+h1 em{font-style:normal;color:var(--hot)}
+.lede{font-size:clamp(17px,1.5vw,20px);color:var(--soft);margin:22px 0 30px;max-width:30em}
+.ctas{display:flex;gap:12px;flex-wrap:wrap}
+.small{font-size:14px;color:var(--soft);margin-top:16px}
+/* mock */
+.stage{position:relative;padding:clamp(18px,3vw,34px);border-radius:28px;background:linear-gradient(150deg,var(--cob),light-dark(#0c1a8a,#1d2a7a));overflow:hidden}
+.stage::after{content:"";position:absolute;width:320px;height:320px;right:-110px;top:-120px;border-radius:50%;background:var(--hot);opacity:.85}
+.win{position:relative;z-index:1;background:var(--card);border-radius:18px;box-shadow:0 24px 60px #0007;padding:18px}
+.wtop{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
+.wtop b{font-family:"Space Grotesk",sans-serif;font-size:18px}
+.live{font-size:13px;font-weight:600;color:var(--hot);display:flex;gap:6px;align-items:center}
+.live i{width:8px;height:8px;border-radius:50%;background:var(--hot);animation:p 1.6s infinite}
+@keyframes p{50%{opacity:.25}}
+.tg{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}
+.tg span{font-size:13px;font-weight:600;padding:5px 11px;border-radius:999px;background:var(--tint)}
+.prog{height:8px;border-radius:9px;background:var(--tint);overflow:hidden}
+.prog i{display:block;height:100%;width:70%;background:var(--hot);border-radius:9px}
+.pl{display:flex;justify-content:space-between;font-size:13px;color:var(--soft);margin:8px 0 14px}
+.fb{display:grid;gap:10px}
+.f{display:grid;grid-template-columns:36px minmax(0,1fr);gap:12px;padding:12px;border-radius:14px;background:var(--tint)}
+.av{width:36px;height:36px;border-radius:50%;display:grid;place-items:center;font:700 14px "Space Grotesk",sans-serif;color:#fff}
+.f p{font-size:14px;line-height:1.45}
+.who{font-size:13px;color:var(--soft);margin-bottom:2px;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.st{color:var(--hot);letter-spacing:1px}
+.float{position:relative;z-index:1;display:flex;gap:10px;margin-top:14px;flex-wrap:wrap}
+.chipc{background:#fff;color:#0e0e10;border-radius:14px;padding:10px 14px;font-size:14px;font-weight:600;box-shadow:0 10px 30px #0005}
+.chipc small{display:block;font-weight:500;color:#55565c;font-size:13px}
+.note{font-size:13px;color:#ffffffcc;position:relative;z-index:1;margin-top:12px}
+/* problem */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px);margin-top:36px}
+.col{border-radius:24px;padding:clamp(22px,3vw,34px)}
+.bad{background:var(--tint)}
+.good{background:var(--ink);color:var(--bg)}
+.col h3{margin-bottom:16px}
+.col ul{margin:0;padding:0;list-style:none;display:grid;gap:12px}
+.col li{display:grid;grid-template-columns:22px minmax(0,1fr);gap:10px}
+.col li b{font-weight:700}
+.bad li::before{content:"✕";color:var(--soft);font-weight:700}
+.good li::before{content:"✓";color:var(--hot);font-weight:700}
+/* how */
+.tabs{display:inline-flex;gap:4px;padding:5px;border-radius:999px;background:var(--tint);margin-top:28px}
+.tabs button{min-height:44px;padding:8px 20px;border-radius:999px;border:0;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:22px}
+.step{border:1px solid var(--line);border-radius:22px;padding:24px;background:var(--card)}
+.num{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:var(--hot);color:#fff;font:700 18px "Space Grotesk",sans-serif;margin-bottom:18px}
+.step p{color:var(--soft);margin-top:8px}
+/* targeting */
+.target{background:var(--tint)}
+.tgrid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(24px,4vw,56px);align-items:center}
+.picker{background:var(--card);border-radius:24px;padding:clamp(18px,3vw,28px);box-shadow:0 20px 50px #0e0e1014}
+.grp{margin-bottom:16px}
+.grp div{font-size:14px;font-weight:600;color:var(--soft);margin-bottom:8px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opts button{min-height:40px;padding:6px 14px;border-radius:999px;border:1.5px solid var(--line);background:transparent;color:var(--ink);font:500 15px Inter,sans-serif;cursor:pointer}
+.opts button[aria-pressed=true]{background:var(--cob);border-color:var(--cob);color:#fff}
+.sum{margin-top:6px;padding:14px 16px;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:600}
+.sum span{color:var(--hot)}
+/* rep */
+.tiers{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:32px}
+.tier{border-radius:22px;padding:24px;border:1px solid var(--line)}
+.tier:nth-child(3){background:var(--hot);color:#fff;border-color:var(--hot)}
+.tier:nth-child(3) p{color:#ffffffdd}
+.tier h3{margin-bottom:8px}
+.tier p{color:var(--soft)}
+.lvl{font-size:13px;font-weight:600;margin-bottom:14px;opacity:.75}
+/* join */
+.join{background:var(--ink);color:var(--bg)}
+.jgrid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);gap:clamp(24px,4vw,64px);align-items:start}
+.join .lede{color:light-dark(#b9bac0,#55565c)}
+form{background:var(--bg);color:var(--ink);border-radius:24px;padding:clamp(20px,3vw,32px);display:grid;gap:16px}
+.role{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:5px;border-radius:16px;background:var(--tint)}
+.role button{min-height:48px;border-radius:12px;border:0;background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.role button[aria-pressed=true]{background:var(--card);box-shadow:0 4px 14px #0e0e101f}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select,textarea{font:16px Inter,sans-serif;color:var(--ink);background:var(--tint);border:1.5px solid transparent;border-radius:12px;padding:12px 14px;min-height:48px;width:100%}
+input:focus,select:focus,textarea:focus{border-color:var(--cob);outline:none}
+textarea{min-height:90px;resize:vertical}
+.row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+[hidden]{display:none!important}
+#msg{font-size:15px;min-height:1.4em}
+#msg.ok{color:light-dark(#0a7a4b,#5fe0a4)}#msg.err{color:var(--hot)}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 48px;margin-top:32px}
+.faq p{color:var(--soft);margin-top:8px}
+footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+footer .in{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+@media(max-width:900px){.hero,.tgrid,.jgrid,.split{grid-template-columns:minmax(0,1fr)}.steps,.tiers{grid-template-columns:minmax(0,1fr)}.faq{grid-template-columns:minmax(0,1fr)}.links a.t{display:none}}
+@media(max-width:520px){.row{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<nav aria-label="Main">
+  <a class="logo" href="#top"><span class="mark" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 16 16"><path d="M3 8.5 6.5 12 13 4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Tryout</a>
+  <div class="links">
+    <a class="t" href="#how">How it works</a>
+    <a class="t" href="#testers">For testers</a>
+    <a class="btn sm" href="#join">Join waitlist</a>
+  </div>
+</nav>
+
+<header class="band" id="top">
+  <div class="in hero">
+    <div>
+      <span class="pill"><i></i>Early access opening soon</span>
+      <h1>Feedback from the people <em>you're building for.</em></h1>
+      <p class="lede">Pick exactly who tests your product, by job, country or the tools they use. Get honest, structured feedback in 7 days, not from random strangers.</p>
+      <div class="ctas">
+        <a class="btn hot" href="#join" data-role="founder">I want feedback</a>
+        <a class="btn line" href="#join" data-role="tester">I want to test</a>
+      </div>
+      <p class="small">Free to start. Give feedback, earn credits, spend them on testers.</p>
+    </div>
+
+    <div class="stage" aria-label="Product preview">
+      <div class="win">
+        <div class="wtop"><b>Round 3 · ShiftPlan</b><span class="live"><i></i>Live · 4 days left</span></div>
+        <div class="tg"><span>Nurses</span><span>Germany</span><span>25–45</span><span>Uses a shift app</span></div>
+        <div class="prog"><i></i></div>
+        <div class="pl"><span>7 of 10 testers submitted</span><span>70%</span></div>
+        <div class="fb">
+          <div class="f"><span class="av" style="background:#ff4f1f">LK</span><div><div class="who"><span>Lena, ICU nurse · Hamburg</span><span class="st">★★★★★</span></div><p>Swapping a shift took me 6 taps. On paper it's one phone call. I'd use it if swaps were one tap.</p></div></div>
+          <div class="f"><span class="av" style="background:#2546ff">MO</span><div><div class="who"><span>Murat, ward nurse · Köln</span><span class="st">★★★★☆</span></div><p>Love the night-shift view. Didn't find where to see who's on call. Would I pay? Only if my hospital does.</p></div></div>
+        </div>
+      </div>
+      <div class="float">
+        <div class="chipc">+1 credit<small>Feedback approved</small></div>
+        <div class="chipc">Verified tester<small>12 rated feedbacks</small></div>
+      </div>
+      <p class="note">Sample round, for illustration.</p>
+    </div>
+  </div>
+</header>
+
+<section class="band" style="padding-top:0" aria-labelledby="prob">
+  <div class="in">
+    <h2 id="prob">Most feedback comes from the wrong people</h2>
+    <div class="split">
+      <div class="col bad">
+        <h3>Tester swaps and launch sites</h3>
+        <ul>
+          <li><span>Other founders who'd <b>never use</b> your product</span></li>
+          <li><span>Click around for 30 seconds, write <b>"looks nice!"</b></span></li>
+          <li><span>No idea if your <b>real customers</b> would pay</span></li>
+        </ul>
+      </div>
+      <div class="col good">
+        <h3>Tryout</h3>
+        <ul>
+          <li><span>Testers who <b>match your audience</b>, picked by you</span></li>
+          <li><span>Structured answers: a real problem, a confusing moment, <b>would you pay?</b></span></li>
+          <li><span>Testers keep a <b>reputation</b>, so lazy feedback doesn't pay</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="how" style="padding-top:0" aria-labelledby="how-h">
+  <div class="in">
+    <h2 id="how-h">How it works</h2>
+    <div class="tabs" role="tablist">
+      <button role="tab" id="tab-f" aria-selected="true">For founders</button>
+      <button role="tab" id="tab-t" aria-selected="false">For testers</button>
+    </div>
+    <div class="steps" id="steps"></div>
+  </div>
+</section>
+
+<section class="band target" aria-labelledby="tgt">
+  <div class="in tgrid">
+    <div>
+      <h2 id="tgt">Choose who tests. Down to the job title.</h2>
+      <p class="lede" style="margin-bottom:0">Building for teachers? Get teachers. For Next.js developers? Get Next.js developers. Testers set up a profile once, and your round only goes to people who match.</p>
+    </div>
+    <div class="picker" aria-label="Audience picker demo">
+      <div class="grp"><div>Who are they?</div><div class="opts" id="o-job"></div></div>
+      <div class="grp"><div>Where?</div><div class="opts" id="o-geo"></div></div>
+      <div class="grp"><div>How many testers?</div><div class="opts" id="o-n"></div></div>
+      <div class="sum" id="sum" aria-live="polite"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="testers" aria-labelledby="tst">
+  <div class="in">
+    <h2 id="tst">Testers level up</h2>
+    <p class="lede" style="margin-bottom:0">Every founder rates the feedback they get. Good testers rise, get invited first, and unlock more.</p>
+    <div class="tiers">
+      <div class="tier"><div class="lvl">Level 1</div><h3>New</h3><p>Join open rounds that match your profile. Earn credits for every approved feedback.</p></div>
+      <div class="tier"><div class="lvl">Level 2 · after 5 good ratings</div><h3>Verified</h3><p>Get into targeted rounds and early access to products before they launch.</p></div>
+      <div class="tier"><div class="lvl">Level 3</div><h3>Top tester</h3><p>Invited first, featured profile, and first in line for paid rounds as they roll out.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band join" id="join" aria-labelledby="join-h">
+  <div class="in jgrid">
+    <div>
+      <h2 id="join-h">Get early access</h2>
+      <p class="lede">We're opening in small rounds. Tell us a bit about you and we'll invite you as soon as there's a round that fits.</p>
+    </div>
+    <form id="f" novalidate>
+      <div class="role" role="group" aria-label="I am a">
+        <button type="button" id="r-f" aria-pressed="true">I want feedback</button>
+        <button type="button" id="r-t" aria-pressed="false">I want to test</button>
+      </div>
+      <div class="row">
+        <label for="name">Name<input id="name" name="name" autocomplete="name"></label>
+        <label for="email">Email<input id="email" name="email" type="email" autocomplete="email" required></label>
+      </div>
+      <div id="ff">
+        <div class="row">
+          <label for="product">What are you building?<input id="product" name="product" placeholder="A shift planner for nurses"></label>
+          <label for="link">Link, if any<input id="link" name="link" type="url" placeholder="https://"></label>
+        </div>
+        <label for="aud" style="margin-top:14px">Who's your target user?<input id="aud" name="audience" placeholder="Nurses in German hospitals"></label>
+      </div>
+      <div id="tf" hidden>
+        <div class="row">
+          <label for="job">Job or field<input id="job" name="job" placeholder="Student, nurse, designer…"></label>
+          <label for="country">Country<input id="country" name="country" autocomplete="country-name"></label>
+        </div>
+        <label for="int" style="margin-top:14px">What do you like trying?<input id="int" name="interests" placeholder="Productivity apps, games, dev tools…"></label>
+      </div>
+      <button class="btn hot" type="submit" id="go">Join the waitlist</button>
+      <p id="msg" role="status" aria-live="polite"></p>
+    </form>
+  </div>
+</section>
+
+<section class="band" aria-labelledby="faq-h">
+  <div class="in">
+    <h2 id="faq-h">Questions</h2>
+    <div class="faq">
+      <div><h3>Is it free?</h3><p>Yes, to start. You earn credits by giving feedback and spend them on testers. Buying credits comes later.</p></div>
+      <div><h3>Why would testers bother?</h3><p>Credits, early access to new products, and a reputation that unlocks better rounds.</p></div>
+      <div><h3>How do you stop fake or AI feedback?</h3><p>Required specifics, founder ratings on every answer, and levels that take real effort to earn.</p></div>
+      <div><h3>When does it open?</h3><p>We're inviting people in small rounds, starting with web apps and tools.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="in"><span>Tryout</span><span>Feedback from the people you're building for</span></div></footer>
+
+<script>
+{
+  const FORM_ENDPOINT = ""; // paste a Formspree (or similar) URL to collect signups when self-hosted
+  const $ = id => document.getElementById(id);
+
+  // how it works tabs
+  const S = {
+    f:[["Submit your product","Add a link, a short pitch and who it's for."],["Pick your testers","Choose job, country and how many. Spend credits per tester."],["Get real answers","In 7 days: real problems, confusing moments, and whether they'd pay."]],
+    t:[["Set up your profile","Your job, country and what you like trying. Takes a minute."],["Test what fits you","Only rounds that match you. Use it, then answer a few focused questions."],["Earn and level up","Approved feedback earns credits. Good ratings unlock better rounds."]]
+  };
+  const show = k => {
+    $("steps").innerHTML = S[k].map((s,i)=>`<div class="step"><div class="num">${i+1}</div><h3>${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+    $("tab-f").setAttribute("aria-selected", k==="f"); $("tab-t").setAttribute("aria-selected", k==="t");
+  };
+  $("tab-f").onclick = () => show("f"); $("tab-t").onclick = () => show("t"); show("f");
+
+  // audience picker demo
+  const P = {job:["Nurses","Teachers","Students","Designers","Next.js devs","Small shop owners"],geo:["Germany","US","UK","Anywhere"],n:["5","10","20","30"]};
+  const sel = {job:"Nurses",geo:"Germany",n:"10"};
+  const draw = () => {
+    for (const k in P) $("o-"+k).innerHTML = P[k].map(v=>`<button type="button" data-k="${k}" data-v="${v}" aria-pressed="${sel[k]===v}">${v}</button>`).join("");
+    $("sum").innerHTML = `Round: <span>${sel.n} ${sel.job.toLowerCase().replace("next.js","Next.js")}</span> in ${sel.geo === "Anywhere" ? "any country" : sel.geo} · 7 days`;
+  };
+  document.querySelector(".picker").addEventListener("click", e => { const b = e.target.closest("button[data-k]"); if (!b) return; sel[b.dataset.k] = b.dataset.v; draw(); });
+  draw();
+
+  // role toggle
+  let role = "founder";
+  const setRole = r => { role = r; $("r-f").setAttribute("aria-pressed", r==="founder"); $("r-t").setAttribute("aria-pressed", r==="tester"); $("ff").hidden = r!=="founder"; $("tf").hidden = r!=="tester"; };
+  $("r-f").onclick = () => setRole("founder"); $("r-t").onclick = () => setRole("tester");
+  document.querySelectorAll("[data-role]").forEach(a => a.addEventListener("click", () => setRole(a.dataset.role)));
+
+  // submit
+  const msg = $("msg"), say = (t,c) => { msg.textContent = t; msg.className = c||""; };
+  $("f").addEventListener("submit", async e => {
+    e.preventDefault();
+    const d = Object.fromEntries(new FormData(e.target)); d.role = role;
+    if (!/^\S+@\S+\.\S+$/.test(d.email||"")) { say("Please add a valid email.", "err"); return; }
+    if (!FORM_ENDPOINT) { say("Signup isn't connected yet. This is a preview.", "err"); return; }
+    $("go").disabled = true; say("Sending…");
+    try {
+      const r = await fetch(FORM_ENDPOINT, {method:"POST", headers:{"Content-Type":"application/json",Accept:"application/json"}, body:JSON.stringify(d)});
+      if (!r.ok) throw 0;
+      e.target.reset(); setRole(role); say("You're on the list. We'll invite you soon.", "ok");
+    } catch { say("Something went wrong. Please try again.", "err"); }
+    finally { $("go").disabled = false; }
+  });
+}
+</script>
+</body>
+</html>
